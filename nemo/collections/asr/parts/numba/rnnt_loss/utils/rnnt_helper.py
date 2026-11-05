@@ -31,9 +31,9 @@
 import math
 from typing import Optional, Tuple
 
-import numba
+import numpy as np
 import torch
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.collections.asr.parts.numba.rnnt_loss.utils import global_constants
 
@@ -114,7 +114,7 @@ def compute_costs_data(source: torch.Tensor, dest: torch.Tensor, fastemit_lambda
     if idx < length:
         copy_data_1d(source, dest, idx)
         dest[idx] *= -1.0
-        dest[idx] *= numba.float32(1.0 + fastemit_lambda)
+        dest[idx] *= np.float32(1.0 + fastemit_lambda)
 
 
 def get_workspace_size(

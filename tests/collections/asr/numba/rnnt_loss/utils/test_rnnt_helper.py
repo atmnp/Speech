@@ -15,7 +15,7 @@
 
 import numpy as np
 import pytest
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.collections.asr.parts.numba.rnnt_loss.utils import global_constants, rnnt_helper
 from nemo.core.utils import numba_utils

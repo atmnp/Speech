@@ -33,7 +33,7 @@ from typing import Optional, Tuple
 
 import numba
 import torch
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.collections.asr.parts.numba.rnnt_loss.utils import global_constants, rnnt_helper
 from nemo.collections.asr.parts.numba.rnnt_loss.utils.cuda_utils import gpu_rnnt_kernel, reduce

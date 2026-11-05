@@ -23,14 +23,11 @@ from typing import Tuple, Union
 from nemo.utils import model_utils
 
 # Prevent Numba CUDA logs from showing at info level
-cuda_logger = pylogger.getLogger('numba.cuda.cudadrv.driver')
+cuda_logger = pylogger.getLogger('numba_cuda_mlir.numba_cuda.cudadrv.driver')
 cuda_logger.setLevel(pylogger.ERROR)  # only show error
 
 __NUMBA_DEFAULT_MINIMUM_VERSION__ = "0.53.0"
 __NUMBA_MINIMUM_VERSION__ = os.environ.get("NEMO_NUMBA_MINVER", __NUMBA_DEFAULT_MINIMUM_VERSION__)
-
-__NUMBA_MINIMUM_VERSION_FP16_SUPPORTED__ = "0.57.0"
-
 
 NUMBA_INSTALLATION_MESSAGE = (
     "Could not import `numba`.\n"
@@ -119,6 +116,10 @@ def numba_cuda_is_supported(min_version: str) -> bool:
     Returns:
         bool, whether cuda is supported with this current installation or not.
     """
+    try:
+        from numba_cuda_mlir import cuda
+    except ImportError:
+        return False
     module_available = numba_cpu_is_supported(min_version)
 
     # If numba is not installed
@@ -127,8 +128,6 @@ def numba_cuda_is_supported(min_version: str) -> bool:
 
     # If numba version is installed and available
     if module_available is True:
-        from numba import cuda
-
         try:
             cuda_available = cuda.is_available()
             if cuda_available:
@@ -156,30 +155,10 @@ def is_numba_cuda_fp16_supported(return_reason: bool = False) -> Union[bool, Tup
     Returns:
         bool, whether Numba CUDA will support fp16 or not.
     """
-    reason = ""
-    use_nvidia_binding = os.environ.get('NUMBA_CUDA_USE_NVIDIA_BINDING', None)
-    if use_nvidia_binding is not None:
-        use_nvidia_binding = use_nvidia_binding.lower() == "1"
-        reason += "Env variable `NUMBA_CUDA_USE_NVIDIA_BINDING` is available and set to `1`. "
-    else:
-        use_nvidia_binding = False
-        reason += "Env variable `NUMBA_CUDA_USE_NVIDIA_BINDING` is not available or has not set to `1`."
-
-    numba_fp16_version_correct = model_utils.check_lib_version(
-        'numba', __NUMBA_MINIMUM_VERSION_FP16_SUPPORTED__, operator=operator.ge
-    )[0]
-
-    if numba_fp16_version_correct:
-        reason += "Numba CUDA FP16 is supported in installed numba version."
-    else:
-        reason += "Numba CUDA FP16 is not supported in installed numba version."
-
-    result = use_nvidia_binding and numba_fp16_version_correct
-
+    result = numba_cuda_is_supported(__NUMBA_MINIMUM_VERSION__)
     if return_reason:
-        return result, reason
-    else:
-        return result
+        return result, "" if result else "CUDA support is unavailable."
+    return result
 
 
 def skip_numba_cuda_test_if_unsupported(min_version: str):

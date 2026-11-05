@@ -16,7 +16,7 @@
 import numpy as np
 import pytest
 import torch
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.collections.asr.losses.rnnt_pytorch import MultiblankRNNTLossPytorch, TDTLossPytorch
 from nemo.collections.asr.parts.numba.rnnt_loss import rnnt_numpy
@@ -81,9 +81,9 @@ class TestRNNTCUDAKernels:
         labels_c = torch.tensor(labels, device=device, dtype=torch.int64)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x_c.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.int64, device=device)
         label_lengths = torch.tensor([len(labels[0])], dtype=torch.int64, device=device)
 
@@ -162,9 +162,9 @@ class TestRNNTCUDAKernels:
         labels_c = torch.tensor(labels, device=device, dtype=torch.int64)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        betas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        llBackward = torch.zeros(B, device=device, dtype=x_c.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        betas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llBackward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.int64, device=device)
         label_lengths = torch.tensor([len(labels[0])], dtype=torch.int64, device=device)
 
@@ -260,11 +260,11 @@ class TestRNNTCUDAKernels:
         labels_c = labels.clone().to(device=device, dtype=torch.int64)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        betas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x_c.dtype)
-        llBackward = torch.zeros(B, device=device, dtype=x_c.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        betas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
+        llBackward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.int64, device=device)
         label_lengths = torch.tensor([len(labels[0])], dtype=torch.int64, device=device)
 
@@ -394,11 +394,11 @@ class TestRNNTCUDAKernels:
         labels_c = labels.clone().to(device=device, dtype=torch.int64)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        betas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x_c.dtype)
-        llBackward = torch.zeros(B, device=device, dtype=x_c.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        betas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
+        llBackward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.int64, device=device)
         label_lengths = torch.tensor([len(labels[0])], dtype=torch.int64, device=device)
 
@@ -528,11 +528,11 @@ class TestRNNTCUDAKernels:
         labels_c = labels.clone().to(device=device, dtype=torch.int64)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        betas = torch.zeros(B * T * U, device=device, dtype=x_c.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x_c.dtype)
-        llBackward = torch.zeros(B, device=device, dtype=x_c.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        betas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
+        llBackward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.int64, device=device)
         label_lengths = torch.tensor([len(labels[0])], dtype=torch.int64, device=device)
 
@@ -657,9 +657,9 @@ class TestTDTCUDAKernels:
         durations = torch.tensor(durations, device=device, dtype=torch.long)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.long, device=device)
         label_lengths = torch.tensor([U - 1], dtype=torch.long, device=device)
 
@@ -749,9 +749,9 @@ class TestMultiblankRNNTCUDAKernels:
         big_blank_durations = torch.tensor(big_blank_durations, device=device, dtype=torch.long)
 
         # Allocate workspace memory
-        denom = torch.zeros(B * T * U, device=device, dtype=x.dtype)
-        alphas = torch.zeros(B * T * U, device=device, dtype=x.dtype)
-        llForward = torch.zeros(B, device=device, dtype=x.dtype)
+        denom = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        alphas = torch.zeros(B * T * U, device=device, dtype=torch.float32)
+        llForward = torch.zeros(B, device=device, dtype=torch.float32)
         input_lengths = torch.tensor([T], dtype=torch.long, device=device)
         label_lengths = torch.tensor([U - 1], dtype=torch.long, device=device)
 

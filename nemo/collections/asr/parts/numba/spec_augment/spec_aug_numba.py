@@ -15,7 +15,7 @@
 
 import torch
 import torch.nn as nn
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.core.classes import Typing, typecheck
 from nemo.core.neural_types import LengthsType, NeuralType, SpectrogramType

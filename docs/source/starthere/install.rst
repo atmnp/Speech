@@ -69,7 +69,7 @@ Available collection extras (combine with one CUDA extra above):
    * - ``all``
      - All of the collections above
    * - ``cu12`` / ``cu13``
-     - Our pinned CUDA 12.x / 13.x PyTorch build **plus** the matching CUDA Python deps (``cuda-python``, ``numba-cuda``). Linux; pick at most one.
+     - Our pinned CUDA 12.x / 13.x PyTorch build **plus** the matching CUDA Python deps (``cuda-python``, ``numba-cuda-mlir`` on Python 3.11+). Linux; pick at most one.
 
 .. note::
 

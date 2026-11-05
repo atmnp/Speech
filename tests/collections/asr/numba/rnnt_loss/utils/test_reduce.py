@@ -15,7 +15,7 @@
 
 import numpy as np
 import pytest
-from numba import cuda
+from numba_cuda_mlir import cuda
 
 from nemo.collections.asr.parts.numba.rnnt_loss.utils.cuda_utils import reduce
 from nemo.core.utils import numba_utils
@@ -37,7 +37,7 @@ class TestRNNTCUDAReductions:
         random = np.random.RandomState(0)
         original_shape = [1, 5, 4, 3]
         x = random.randn(*original_shape).reshape([-1]).astype(dtype)
-        dx = random.randn(*x.shape).astype(dtype)
+        dx = random.randn(*x.shape).astype(np.float32)
 
         stream = cuda.stream()
         x_c = cuda.to_device(x, stream=stream)
@@ -67,7 +67,7 @@ class TestRNNTCUDAReductions:
         random = np.random.RandomState(0)
         original_shape = [1, 5, 4, 2]
         x = random.randn(*original_shape).reshape([-1]).astype(dtype)
-        dx = np.zeros_like(x).astype(dtype)
+        dx = np.zeros_like(x, dtype=np.float32)
 
         stream = cuda.stream()
         x_c = cuda.to_device(x, stream=stream)
